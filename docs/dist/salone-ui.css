@@ -2519,7 +2519,9 @@ dialog.notice .notice-close svg {
 
 /* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
-  *:not(.loader) {
+  *:not(.loader),
+  *:not(.loader)::before,
+  *:not(.loader)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
