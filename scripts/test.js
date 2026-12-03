@@ -20,17 +20,34 @@ if (!fs.existsSync(distMinCss)) {
 const css = fs.readFileSync(distCss, 'utf8');
 const minCss = fs.readFileSync(distMinCss, 'utf8');
 
-const uncommentedCss = css.replace(/\/\*[\s\S]*?\*\//g, '');
-const definedProperties = new Set(
-  [...uncommentedCss.matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1])
-);
-const undefinedProperties = new Set();
+function findUndefinedProperties(sourceCss) {
+  const uncommentedCss = sourceCss.replace(/\/\*[\s\S]*?\*\//g, '');
+  const definedProperties = new Set(
+    [...uncommentedCss.matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1])
+  );
+  const undefinedProperties = new Set();
 
-for (const match of uncommentedCss.matchAll(/var\(\s*(--[\w-]+)\s*(?:,\s*[^)]*)?\)/g)) {
-  if (!definedProperties.has(match[1])) {
-    undefinedProperties.add(match[1]);
+  for (const match of uncommentedCss.matchAll(/var\(\s*(--[\w-]+)/g)) {
+    const afterProperty = uncommentedCss.slice(match.index + match[0].length);
+    const hasFallback = /^\s*,/.test(afterProperty);
+
+    if (!hasFallback && !definedProperties.has(match[1])) {
+      undefinedProperties.add(match[1]);
+    }
   }
+
+  return undefinedProperties;
 }
+
+const fallbackTest = findUndefinedProperties('.example { color: var(--optional-color, red); }');
+const missingTest = findUndefinedProperties('.example { color: var(--required-color); }');
+
+if (fallbackTest.has('--optional-color') || !missingTest.has('--required-color')) {
+  console.error('Error: Custom property fallback regression checks failed.');
+  process.exit(1);
+}
+
+const undefinedProperties = findUndefinedProperties(css);
 
 if (undefinedProperties.size > 0) {
   console.error(`Error: Undefined custom properties: ${[...undefinedProperties].join(', ')}`);
