@@ -132,10 +132,32 @@ html.dark body {
   --salone-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
   --salone-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.7);
   --salone-green-light: rgba(16, 185, 129, 0.15);
+  --salone-green-dark: #6EE7B7;
+  --salone-teal-light: rgba(13, 148, 136, 0.15);
+  --salone-teal-dark: #5EEAD4;
+  --salone-cyan-light: rgba(8, 145, 178, 0.15);
+  --salone-cyan-dark: #67E8F9;
   --salone-blue-light: rgba(37, 99, 235, 0.15);
+  --salone-blue-dark: #93C5FD;
+  --salone-sky-light: rgba(2, 132, 199, 0.15);
+  --salone-sky-dark: #7DD3FC;
   --salone-indigo-light: rgba(79, 70, 229, 0.15);
+  --salone-indigo-dark: #A5B4FC;
+  --salone-violet-light: rgba(124, 58, 237, 0.15);
+  --salone-violet-dark: #C4B5FD;
   --salone-purple-light: rgba(147, 51, 234, 0.15);
+  --salone-purple-dark: #D8B4FE;
+  --salone-pink-light: rgba(219, 39, 119, 0.15);
+  --salone-pink-dark: #F9A8D4;
+  --salone-rose-light: rgba(225, 29, 72, 0.15);
+  --salone-rose-dark: #FDA4AF;
+  --salone-red-dark: #FCA5A5;
   --salone-orange-light: rgba(234, 88, 12, 0.15);
+  --salone-orange-dark: #FDBA74;
+  --salone-amber-light: rgba(217, 119, 6, 0.15);
+  --salone-amber-dark: #FCD34D;
+  --salone-yellow-light: rgba(202, 138, 4, 0.15);
+  --salone-yellow-dark: #FDE047;
   --salone-red-light: rgba(220, 38, 38, 0.15);
 }
 
