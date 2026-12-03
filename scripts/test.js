@@ -20,6 +20,23 @@ if (!fs.existsSync(distMinCss)) {
 const css = fs.readFileSync(distCss, 'utf8');
 const minCss = fs.readFileSync(distMinCss, 'utf8');
 
+const uncommentedCss = css.replace(/\/\*[\s\S]*?\*\//g, '');
+const definedProperties = new Set(
+  [...uncommentedCss.matchAll(/(--[\w-]+)\s*:/g)].map((match) => match[1])
+);
+const undefinedProperties = new Set();
+
+for (const match of uncommentedCss.matchAll(/var\(\s*(--[\w-]+)\s*(?:,\s*[^)]*)?\)/g)) {
+  if (!definedProperties.has(match[1])) {
+    undefinedProperties.add(match[1]);
+  }
+}
+
+if (undefinedProperties.size > 0) {
+  console.error(`Error: Undefined custom properties: ${[...undefinedProperties].join(', ')}`);
+  process.exit(1);
+}
+
 const requiredClasses = [
   '.button',
   '.card',
@@ -44,5 +61,6 @@ const zlib = require('zlib');
 const gzipSize = (zlib.gzipSync(minCss).length / 1024).toFixed(2);
 const minSize = (Buffer.byteLength(minCss) / 1024).toFixed(2);
 console.log(`PASS: All ${requiredClasses.length} core class groups verified.`);
+console.log('PASS: All referenced custom properties are defined or have fallbacks.');
 console.log(`PASS: Minified size: ${minSize} KB | Gzipped size: ${gzipSize} KB (<25KB target achieved).`);
 process.exit(0);
