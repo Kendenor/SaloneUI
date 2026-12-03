@@ -325,7 +325,8 @@ input[type="reset"] {
 button:hover,
 .button:hover,
 input[type="button"]:hover,
-input[type="submit"]:hover {
+input[type="submit"]:hover,
+input[type="reset"]:hover {
   filter: brightness(0.92);
   background-color: var(--salone-primary-hover);
   transform: translateY(-1px);
@@ -335,7 +336,8 @@ input[type="submit"]:hover {
 
 button:active,
 .button:active,
-input[type="button"]:active {
+input[type="button"]:active,
+input[type="reset"]:active {
   filter: brightness(0.86);
   transform: scale(0.98);
 }
