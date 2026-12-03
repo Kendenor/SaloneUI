@@ -1345,6 +1345,12 @@ details.modal[open] .modal-overlay,
   transition: all var(--salone-transition);
 }
 
+.tabs button:hover {
+  transform: none;
+  filter: none;
+  box-shadow: none;
+}
+
 .tabs button.active,
 .tabs .tab.active {
   background-color: var(--salone-surface);
