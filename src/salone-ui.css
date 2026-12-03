@@ -2136,9 +2136,14 @@ html.dark body .status.error {
   position: relative;
 }
 .dropzone:hover,
-.dropzone.dragover {
+.dropzone.dragover,
+.dropzone:focus-within {
   border-color: var(--salone-primary);
   background-color: var(--salone-primary-light);
+}
+.dropzone:focus-within {
+  outline: 2px solid var(--salone-primary);
+  outline-offset: 2px;
 }
 .dropzone-icon {
   width: 48px;
