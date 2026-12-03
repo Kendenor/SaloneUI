@@ -462,7 +462,7 @@ textarea::placeholder {
   display: none !important;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .navbar {
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
