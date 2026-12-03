@@ -1219,6 +1219,11 @@ details.modal[open] .modal-overlay,
   transform: translateX(22px);
 }
 
+.toggle input:focus-visible + .slider {
+  outline: 2px solid var(--salone-primary);
+  outline-offset: 2px;
+}
+
 /* 18. LOADER */
 .loader {
   width: 32px;
