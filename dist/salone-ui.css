@@ -1954,7 +1954,7 @@ html.dark body .status.error {
 .card.pricing:hover,
 .pricing-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--salone-shadow-md);
+  box-shadow: var(--salone-shadow-lg);
 }
 .card.pricing.popular,
 .pricing-card.popular {
@@ -2290,7 +2290,7 @@ kbd,
 .command-item:hover,
 .command-item.selected {
   background: var(--salone-primary-light);
-  color: var(--salone-primary-dark);
+  color: var(--salone-primary-hover);
 }
 .command-item-left {
   display: flex;
