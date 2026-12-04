@@ -325,7 +325,8 @@ input[type="reset"] {
 button:hover,
 .button:hover,
 input[type="button"]:hover,
-input[type="submit"]:hover {
+input[type="submit"]:hover,
+input[type="reset"]:hover {
   filter: brightness(0.92);
   background-color: var(--salone-primary-hover);
   transform: translateY(-1px);
@@ -335,7 +336,8 @@ input[type="submit"]:hover {
 
 button:active,
 .button:active,
-input[type="button"]:active {
+input[type="button"]:active,
+input[type="reset"]:active {
   filter: brightness(0.86);
   transform: scale(0.98);
 }
@@ -462,7 +464,7 @@ textarea::placeholder {
   display: none !important;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .navbar {
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
@@ -1345,6 +1347,12 @@ details.modal[open] .modal-overlay,
   transition: all var(--salone-transition);
 }
 
+.tabs button:hover {
+  transform: none;
+  filter: none;
+  box-shadow: none;
+}
+
 .tabs button.active,
 .tabs .tab.active {
   background-color: var(--salone-surface);
@@ -2136,9 +2144,14 @@ html.dark body .status.error {
   position: relative;
 }
 .dropzone:hover,
-.dropzone.dragover {
+.dropzone.dragover,
+.dropzone:focus-within {
   border-color: var(--salone-primary);
   background-color: var(--salone-primary-light);
+}
+.dropzone:focus-within {
+  outline: 2px solid var(--salone-primary);
+  outline-offset: 2px;
 }
 .dropzone-icon {
   width: 48px;
@@ -2506,6 +2519,25 @@ dialog.notice .notice-close svg {
 
 /* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
+  *:not(.loader),
+  *:not(.loader)::before,
+  *:not(.loader)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  button:hover,
+  .button:hover,
+  input[type="button"]:hover,
+  input[type="submit"]:hover,
+  input[type="reset"]:hover,
+  .card:hover,
+  .pricing-card:hover {
+    transform: none !important;
+  }
+
   dialog.notice[open],
   dialog.notice::backdrop {
     animation: none;
